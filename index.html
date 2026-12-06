@@ -104,5 +104,7 @@ function mark33(){let s=session33,x=s.items[s.i];if(s.done)return;let a=document
 function next33(){let s=session33;if(!s.done)return;s.i++;s.h=0;s.selected=[];s.pool=null;s.done=false;s.start=Date.now();render33()}
 const menu32=menu;menu=function(){menu32();if(level===6)app.insertAdjacentHTML('beforeend','<button class="primary" onclick="hub33()">Adaptive Learning · V3.3</button>')};
 
+const mp3Player=new Audio();const browserSpeak=speak;speak=function(t){t=String(t).trim();if(!t)return;mp3Player.pause();if('speechSynthesis' in window)speechSynthesis.cancel();let key=Array.from(new TextEncoder().encode(t)).map(b=>b.toString(16).padStart(2,'0')).join('');mp3Player.src='audio/'+key+'.mp3';mp3Player.play().catch(()=>browserSpeak(t));};
+
 home();
 </script></html>
